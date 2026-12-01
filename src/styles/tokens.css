@@ -1,0 +1,72 @@
+:root {
+  /* Obsidian Black, Electric Cobalt Blue & Vibrant Crimson Red Palette */
+  --bg-primary: #01000c;
+  --bg-secondary: #040316;
+  --surface: #07061d;
+  --surface-elevated: #0c0b29;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a8abd4;
+  --text-muted: #6c709c;
+  --metallic-silver: #c9cdff;
+  --highlight: #ffffff;
+  --cobalt: #0002cc;
+  --cobalt-bright: #3b52ff;
+  --cobalt-glow: rgba(0, 2, 204, 0.42);
+  --crimson: #bf032f;
+  --crimson-bright: #e62952;
+  --crimson-glow: rgba(191, 3, 47, 0.36);
+  --border: rgba(59, 82, 255, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(59, 82, 255, 0.46);
+
+  /* Obsidian-Cobalt-Crimson Typography & Hairline Gradients */
+  --silver-gradient-text: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f5f5f7 48%,
+    #c9cdff 85%,
+    #8290ff 100%
+  );
+  --silver-hairline: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 2, 204, 0.45) 18%,
+    rgba(59, 82, 255, 0.55) 50%,
+    rgba(191, 3, 47, 0.55) 82%,
+    transparent 100%
+  );
+
+  /* Typography */
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: 'Manrope Variable', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Type Scale */
+  --text-xs: clamp(0.7rem, 0.68rem + 0.15vw, 0.78rem);
+  --text-sm: clamp(0.82rem, 0.79rem + 0.18vw, 0.92rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.22vw, 1.08rem);
+  --text-lg: clamp(1.12rem, 1.05rem + 0.4vw, 1.35rem);
+  --text-xl: clamp(1.35rem, 1.2rem + 0.75vw, 1.85rem);
+  --text-2xl: clamp(1.8rem, 1.45rem + 1.6vw, 2.75rem);
+  --text-3xl: clamp(2.25rem, 1.7rem + 2.6vw, 3.85rem);
+  --text-hero: clamp(2.65rem, 1.7rem + 4.4vw, 5.6rem);
+
+  /* Layout & Negative Space */
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 3.5vw, 3.5rem);
+  --section-space: clamp(6.5rem, 12vh, 10.5rem);
+
+  /* Radii (restrained architectural geometry, not bubbly SaaS cards) */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Z-index Hierarchy */
+  --z-webgl: 1;
+  --z-grain: 2;
+  --z-content: 10;
+  --z-nav: 50;
+  --z-modal: 80;
+  --z-cursor: 100;
+}

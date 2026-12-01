@@ -1,0 +1,197 @@
+.nav-desktop-wrap {
+  position: fixed;
+  top: 1.25rem;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: none;
+  justify-content: center;
+  padding-inline: 1rem;
+  pointer-events: none;
+}
+
+@media (min-width: 980px) {
+  .nav-desktop-wrap {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.nav-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.38rem 0.48rem;
+  border-radius: var(--radius-pill);
+  pointer-events: auto;
+  max-width: 100%;
+}
+
+.nav-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.05rem;
+  height: 2.05rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--highlight);
+  background: linear-gradient(135deg, rgba(191, 3, 47, 0.38), rgba(0, 2, 204, 0.38));
+  border: 1px solid rgba(59, 82, 255, 0.45);
+  margin-right: 0.25rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+
+.nav-monogram:hover {
+  transform: scale(1.06);
+  background: linear-gradient(135deg, rgba(191, 3, 47, 0.62), rgba(0, 2, 204, 0.56));
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  list-style: none;
+}
+
+.nav-link-btn {
+  position: relative;
+  padding: 0.44rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  font-weight: 450;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  transition: color 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.nav-link-btn:hover {
+  color: var(--text-primary);
+}
+
+.nav-link-btn--active {
+  color: var(--highlight);
+}
+
+.nav-active-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 2, 204, 0.56) 0%,
+    rgba(191, 3, 47, 0.42) 100%
+  );
+  border: 1px solid rgba(59, 82, 255, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 6px 20px rgba(0, 2, 204, 0.35);
+  z-index: -1;
+}
+
+.nav-progress-track {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 0;
+  height: 1px;
+  background: rgba(59, 82, 255, 0.14);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.nav-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #0002cc 0%, #3b52ff 45%, #bf032f 100%);
+}
+
+/* Mobile Floating Glass Navigation */
+.nav-mobile-wrap {
+  position: fixed;
+  top: max(0.85rem, env(safe-area-inset-top));
+  left: 1rem;
+  right: 1rem;
+  z-index: calc(var(--z-modal) + 10);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+@media (min-width: 980px) {
+  .nav-mobile-wrap {
+    display: none;
+  }
+}
+
+.nav-mobile-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.95rem 0.45rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+.nav-mobile-toggle {
+  pointer-events: auto;
+}
+
+.nav-mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(1, 0, 12, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4.75rem 1.25rem 2rem;
+}
+
+.nav-mobile-drawer {
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  background: linear-gradient(
+    145deg,
+    rgba(22, 24, 29, 0.94) 0%,
+    rgba(12, 13, 17, 0.96) 100%
+  );
+}
+
+.nav-mobile-list {
+  display: grid;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.nav-mobile-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 450;
+  color: var(--text-secondary);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.nav-mobile-item--active,
+.nav-mobile-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--highlight);
+}

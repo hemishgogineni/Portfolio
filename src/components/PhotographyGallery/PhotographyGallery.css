@@ -1,0 +1,111 @@
+.photo-masonry {
+  columns: 1;
+  column-gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .photo-masonry {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .photo-masonry {
+    columns: 3;
+    column-gap: 1.5rem;
+  }
+}
+
+.photo-tile {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  break-inside: avoid;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+}
+
+@media (min-width: 1024px) {
+  .photo-tile {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.photo-tile__media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--surface);
+}
+
+.photo-tile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.58) contrast(1.06) brightness(0.92);
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s ease;
+}
+
+.photo-tile:hover .photo-tile__img,
+.photo-tile:focus-visible .photo-tile__img {
+  transform: scale(1.055);
+  filter: grayscale(0) contrast(1.04) brightness(1);
+}
+
+.photo-tile__overlay {
+  position: absolute;
+  inset: 0;
+  padding: 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: linear-gradient(
+    180deg,
+    transparent 42%,
+    rgba(1, 0, 12, 0.88) 100%
+  );
+  opacity: 0.94;
+  transition: opacity 0.35s ease;
+}
+
+.photo-tile__cat {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--metallic-silver);
+}
+
+.photo-tile__title {
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.photo-tile__expand {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 18, 20, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+  flex-shrink: 0;
+  transition: transform 0.35s ease, background 0.3s ease;
+}
+
+.photo-tile:hover .photo-tile__expand {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.14);
+}

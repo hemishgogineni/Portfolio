@@ -1,0 +1,128 @@
+/*
+ * Element-by-element Agentic Build Animation styles.
+ * Fails safe: elements are 100% visible unless `html.agentic-tour-active` is set.
+ */
+
+html.agentic-tour-active [data-build-node] {
+  opacity: 0;
+  will-change: opacity, clip-path, transform;
+}
+
+html.agentic-tour-active [data-build-node='text'] {
+  clip-path: inset(0 100% 0 0);
+  transform: translateY(4px);
+}
+
+html.agentic-tour-active [data-build-node='card'],
+html.agentic-tour-active [data-build-node='box'] {
+  transform: translateY(14px) scale(0.975);
+}
+
+html.agentic-tour-active [data-build-node][data-build-state='building'] {
+  opacity: 1;
+  clip-path: inset(0 0% 0 0);
+  transform: translateY(0) scale(1);
+  transition:
+    clip-path 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.agentic-tour-active [data-build-node][data-build-state='built'] {
+  opacity: 1;
+  clip-path: none;
+  transform: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pooled Live Selection Bounding Box Overlay */
+.agentic-wireframe-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border: 1px solid rgba(59, 82, 255, 0.9);
+  background: rgba(0, 2, 204, 0.08);
+  box-shadow:
+    0 0 0 1px rgba(1, 0, 12, 0.55),
+    0 0 26px rgba(0, 2, 204, 0.32);
+  opacity: 0;
+  transition:
+    opacity 0.18s ease,
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 58;
+}
+
+.agentic-wireframe-handle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border: 1px solid #bf032f;
+}
+
+.agentic-wireframe-handle--tl {
+  top: -3.5px;
+  left: -3.5px;
+}
+
+.agentic-wireframe-handle--tr {
+  top: -3.5px;
+  right: -3.5px;
+}
+
+.agentic-wireframe-handle--bl {
+  bottom: -3.5px;
+  left: -3.5px;
+}
+
+.agentic-wireframe-handle--br {
+  bottom: -3.5px;
+  right: -3.5px;
+}
+
+.agentic-wireframe-dim {
+  position: absolute;
+  top: -19px;
+  left: -1px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #0002cc 0%, #bf032f 100%);
+  color: #ffffff;
+  font-family: var(--font-editorial);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.agentic-wireframe-cross {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.agentic-wireframe-cross--tl {
+  top: -6px;
+  left: -12px;
+}
+
+.agentic-wireframe-cross--br {
+  bottom: -6px;
+  right: -12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.agentic-tour-active [data-build-node] {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}

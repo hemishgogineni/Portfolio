@@ -1,0 +1,218 @@
+/*
+ * Apple visionOS-inspired Liquid Glass Material System
+ * Combines layered optical blur, directional edge specular rims,
+ * pointer-reactive internal caustics, and depth-calibrated elevation.
+ */
+
+.lg-surface {
+  --glass-mx: 50%;
+  --glass-my: 20%;
+  --glass-opacity: 0;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    145deg,
+    rgba(12, 11, 41, 0.72) 0%,
+    rgba(7, 6, 29, 0.64) 52%,
+    rgba(1, 0, 12, 0.78) 100%
+  );
+  backdrop-filter: blur(26px) saturate(145%) contrast(1.06);
+  -webkit-backdrop-filter: blur(26px) saturate(145%) contrast(1.06);
+  box-shadow:
+    inset 0 1px 0 0 rgba(59, 82, 255, 0.32),
+    inset 0 -1px 0 0 rgba(191, 3, 47, 0.16),
+    inset 0 0 28px rgba(0, 2, 204, 0.09),
+    0 24px 64px -18px rgba(1, 0, 12, 0.88),
+    0 2px 14px -2px rgba(0, 2, 204, 0.22);
+  transition:
+    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.lg-surface--elevated {
+  background: linear-gradient(
+    145deg,
+    rgba(15, 14, 52, 0.78) 0%,
+    rgba(7, 6, 29, 0.7) 55%,
+    rgba(1, 0, 12, 0.86) 100%
+  );
+  box-shadow:
+    inset 0 1.25px 0 0 rgba(59, 82, 255, 0.42),
+    inset 0 -1px 0 0 rgba(191, 3, 47, 0.22),
+    inset 0 0 36px rgba(0, 2, 204, 0.12),
+    0 32px 84px -20px rgba(1, 0, 12, 0.92),
+    0 8px 28px -12px rgba(191, 3, 47, 0.2);
+}
+
+.lg-surface--subtle {
+  background: linear-gradient(
+    145deg,
+    rgba(10, 9, 34, 0.56) 0%,
+    rgba(1, 0, 12, 0.52) 100%
+  );
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+/* Specular Rim Bevel (masked 1px directional cobalt-crimson chrome edge) */
+.lg-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    132deg,
+    rgba(59, 82, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.22) 26%,
+    rgba(0, 2, 204, 0.14) 56%,
+    rgba(191, 3, 47, 0.58) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.85;
+  transition: opacity 0.35s ease;
+}
+
+/* Pointer-Reactive Internal Caustic & Specular Sheen */
+.lg-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(
+      260px circle at var(--glass-mx) var(--glass-my),
+      rgba(59, 82, 255, 0.22),
+      rgba(191, 3, 47, 0.08) 45%,
+      transparent 75%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(59, 82, 255, 0.08) 0%,
+      transparent 38%
+    );
+  opacity: calc(0.45 + var(--glass-opacity) * 0.55);
+  transition: opacity 0.35s ease;
+}
+
+.lg-surface:hover::before {
+  opacity: 1;
+}
+
+.lg-surface__content {
+  position: relative;
+  z-index: 3;
+}
+
+/* Interactive Button Variants */
+.lg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.lg-btn--sm {
+  padding: 0.5rem 1rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+}
+
+.lg-btn--md {
+  padding: 0.78rem 1.45rem;
+  font-size: var(--text-sm);
+}
+
+.lg-btn--lg {
+  padding: 0.95rem 1.85rem;
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+}
+
+.lg-btn--primary {
+  background: linear-gradient(
+    135deg,
+    rgba(191, 3, 47, 0.92) 0%,
+    rgba(130, 2, 34, 0.94) 55%,
+    rgba(0, 2, 204, 0.85) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 0 rgba(0, 2, 204, 0.35),
+    0 16px 40px -12px rgba(1, 0, 12, 0.9),
+    0 0 28px -6px rgba(191, 3, 47, 0.5);
+}
+
+.lg-btn--primary:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(230, 41, 82, 0.96) 0%,
+    rgba(191, 3, 47, 0.96) 45%,
+    rgba(0, 2, 204, 0.95) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    0 18px 44px -10px rgba(1, 0, 12, 0.95),
+    0 0 34px -4px rgba(0, 2, 204, 0.55);
+}
+
+.lg-btn--ghost {
+  background: linear-gradient(
+    145deg,
+    rgba(0, 2, 204, 0.28) 0%,
+    rgba(7, 6, 29, 0.72) 100%
+  );
+}
+
+.lg-btn--icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lg-btn--icon-sm {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+/* Optical Refraction Overlay on Panels when SVG filter is supported */
+.lg-refraction-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    112deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.035) 36%,
+    rgba(255, 255, 255, 0.085) 42%,
+    rgba(255, 255, 255, 0.025) 48%,
+    transparent 64%
+  );
+  opacity: 0.65;
+  mix-blend-mode: screen;
+}
