@@ -11,7 +11,6 @@ export function Footer() {
         <div className="silver-divider" />
 
         <div
-          data-build-node="box"
           style={{
             marginTop: '2.5rem',
             display: 'flex',

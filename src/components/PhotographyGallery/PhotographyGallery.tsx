@@ -132,8 +132,8 @@ export function PhotographyGallery() {
               data-cursor-magnetic="true"
               className={`lg-surface lg-btn lg-btn--sm ${active ? 'lg-btn--primary' : 'lg-btn--ghost'}`}
               style={{
-                color: active ? 'var(--highlight)' : 'var(--text-secondary)',
-                borderColor: active ? 'rgba(255,255,255,0.28)' : undefined,
+                color: active ? '#FFFFFF' : 'var(--text-secondary)',
+                borderColor: active ? 'rgba(255, 104, 69, 0.5)' : undefined,
               }}
             >
               <span className="lg-surface__content">{category}</span>
@@ -173,8 +173,8 @@ export function PhotographyGallery() {
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
                 overflow: 'hidden',
-                background: '#06110C',
-                border: '1px solid rgba(255,255,255,0.1)',
+                background: '#17645F',
+                border: '1px solid var(--border)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',

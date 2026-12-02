@@ -33,20 +33,20 @@ export function ResearchSection() {
           }}
         >
           <div>
-            <p className="section-eyebrow" data-reveal data-build-node="text">
+            <p className="section-eyebrow" data-reveal>
               <span className="section-eyebrow__index">04</span>
               <span className="section-eyebrow__rule" />
               <span>Research Interests</span>
             </p>
-            <h2 id="research-heading" className="section-heading section-heading--silver" data-reveal data-build-node="text">
+            <h2 id="research-heading" className="section-heading section-heading--silver" data-reveal>
               Privacy-preserving spatial intelligence.
             </h2>
-            <p className="section-lead" data-reveal data-build-node="text">
+            <p className="section-lead" data-reveal>
               Exploring how distributed learning architectures, FedAvg, and edge computation enable adaptive intelligence across spatial computing and XR environments without sacrificing user privacy.
             </p>
           </div>
 
-          <div data-reveal data-build-node="card">
+          <div data-reveal>
             <LiquidGlassPanel
               elevation="elevated"
               style={{
@@ -127,8 +127,8 @@ export function ResearchSection() {
                           fontSize: '0.72rem',
                           padding: '0.26rem 0.7rem',
                           borderRadius: 'var(--radius-pill)',
-                          background: 'rgba(255,255,255,0.06)',
-                          border: '1px solid rgba(255,255,255,0.12)',
+                          background: 'var(--chip-bg)',
+                          border: '1px solid var(--chip-border)',
                           color: 'var(--metallic-silver)',
                         }}
                       >
@@ -157,15 +157,13 @@ export function ResearchSection() {
                 key={topic.id}
                 type="button"
                 data-reveal
-                data-build-node="card"
-                data-cursor-label="FOCUS"
                 onClick={() => setActiveTopic(topic)}
                 className={`lg-surface ${isSelected ? 'lg-surface--elevated' : 'lg-surface--subtle'}`}
                 style={{
                   textAlign: 'left',
                   padding: '1.35rem',
                   borderRadius: 'var(--radius-md)',
-                  borderColor: isSelected ? 'rgba(255,255,255,0.28)' : undefined,
+                  borderColor: isSelected ? 'rgba(255, 104, 69, 0.55)' : undefined,
                   transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease',
                 }}
               >

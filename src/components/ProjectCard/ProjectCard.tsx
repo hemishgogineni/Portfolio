@@ -94,7 +94,7 @@ export function ProjectCard({ project, featured = false, onInspect }: ProjectCar
               width: '2rem',
               height: '2rem',
               borderRadius: '999px',
-              border: '1px solid rgba(255,255,255,0.12)',
+              border: '1px solid var(--border)',
               color: 'var(--metallic-silver)',
             }}
           >
@@ -151,7 +151,7 @@ export function ProjectCard({ project, featured = false, onInspect }: ProjectCar
             flexWrap: 'wrap',
             gap: '0.45rem',
             paddingTop: '0.75rem',
-            borderTop: '1px solid rgba(255,255,255,0.08)',
+            borderTop: '1px solid var(--border-subtle)',
           }}
         >
           {project.stack.map((tech) => (
@@ -161,8 +161,8 @@ export function ProjectCard({ project, featured = false, onInspect }: ProjectCar
                 fontSize: '0.72rem',
                 padding: '0.26rem 0.65rem',
                 borderRadius: 'var(--radius-pill)',
-                background: 'rgba(255, 255, 255, 0.045)',
-                border: '1px solid rgba(255, 255, 255, 0.09)',
+                background: 'var(--chip-bg)',
+                border: '1px solid var(--chip-border)',
                 color: 'var(--metallic-silver)',
               }}
             >

@@ -15,8 +15,8 @@ export function ProjectMotif({ motif }: ProjectMotifProps) {
         borderRadius: 'var(--radius-sm)',
         overflow: 'hidden',
         background:
-          'linear-gradient(145deg, rgba(23,23,23,0.92) 0%, rgba(6,17,12,0.96) 100%)',
-        border: '1px solid rgba(158,192,174,0.22)',
+          'linear-gradient(145deg, #17645F 0%, #0D3B38 100%)',
+        border: '1px solid rgba(23, 100, 95, 0.25)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -25,13 +25,13 @@ export function ProjectMotif({ motif }: ProjectMotifProps) {
       <svg
         viewBox="0 0 360 140"
         fill="none"
-        style={{ width: '100%', height: '100%', opacity: 0.9 }}
+        style={{ width: '100%', height: '100%', opacity: 0.94 }}
       >
         <defs>
           <linearGradient id={`silver-${motif}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#9ec0ae" stopOpacity="0.85" />
-            <stop offset="50%" stopColor="#f5f4f0" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#a31c1b" stopOpacity="0.88" />
+            <stop offset="0%" stopColor="#F3EEE8" stopOpacity="0.92" />
+            <stop offset="55%" stopColor="#FF6845" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.7" />
           </linearGradient>
         </defs>
 
@@ -53,7 +53,7 @@ export function ProjectMotif({ motif }: ProjectMotifProps) {
             ].map(([cx, cy], i) => (
               <g key={i}>
                 <circle cx={cx} cy={cy} r="3.5" fill="#ffffff" />
-                <circle cx={cx} cy={cy} r="9" stroke="#c7c9ce" strokeOpacity="0.35" />
+                <circle cx={cx} cy={cy} r="9" stroke="#ff6845" strokeOpacity="0.65" />
               </g>
             ))}
           </g>
@@ -65,10 +65,10 @@ export function ProjectMotif({ motif }: ProjectMotifProps) {
             <line x1="24" y1="70" x2="336" y2="70" strokeOpacity="0.35" />
             <rect x="148" y="38" width="64" height="64" rx="10" strokeOpacity="0.55" />
             <circle cx="180" cy="70" r="14" stroke="#ffffff" strokeOpacity="0.7" />
-            <rect x="76" y="65" width="18" height="10" rx="2" fill="#c7c9ce" fillOpacity="0.55" />
-            <rect x="242" y="65" width="22" height="10" rx="2" fill="#ffffff" fillOpacity="0.85" />
-            <rect x="175" y="18" width="10" height="14" rx="2" fill="#c7c9ce" fillOpacity="0.45" />
-            <rect x="175" y="108" width="10" height="14" rx="2" fill="#c7c9ce" fillOpacity="0.45" />
+            <rect x="76" y="65" width="18" height="10" rx="2" fill="#f3eee8" fillOpacity="0.65" />
+            <rect x="242" y="65" width="22" height="10" rx="2" fill="#ff6845" fillOpacity="0.92" />
+            <rect x="175" y="18" width="10" height="14" rx="2" fill="#f3eee8" fillOpacity="0.55" />
+            <rect x="175" y="108" width="10" height="14" rx="2" fill="#f3eee8" fillOpacity="0.55" />
           </g>
         )}
 
@@ -117,7 +117,7 @@ export function ProjectMotif({ motif }: ProjectMotifProps) {
                 cx={cx as number}
                 cy={cy as number}
                 r={active ? 5 : 3.5}
-                fill={active ? '#ffffff' : '#696970'}
+                fill={active ? '#ff6845' : '#f3eee8'}
               />
             ))}
           </g>
@@ -137,7 +137,7 @@ export function ProjectMotif({ motif }: ProjectMotifProps) {
             ].map(([x, y], i) => (
               <g key={i}>
                 <line x1="180" y1="70" x2={x} y2={y} strokeOpacity="0.45" />
-                <circle cx={x} cy={y} r="4" fill="#c7c9ce" />
+                <circle cx={x} cy={y} r="4" fill="#ff6845" />
               </g>
             ))}
           </g>

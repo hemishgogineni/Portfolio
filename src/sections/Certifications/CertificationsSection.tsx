@@ -21,7 +21,7 @@ export function CertificationsSection() {
         <div className="silver-divider" style={{ marginBottom: 'clamp(3rem, 6vh, 5rem)' }} />
 
         <div style={{ marginBottom: 'clamp(2.25rem, 4.5vh, 3.25rem)' }}>
-          <p className="section-eyebrow" data-reveal data-build-node="text">
+          <p className="section-eyebrow" data-reveal>
             <span className="section-eyebrow__index">06</span>
             <span className="section-eyebrow__rule" />
             <span>Certifications</span>
@@ -30,7 +30,6 @@ export function CertificationsSection() {
             id="certifications-heading"
             className="section-heading section-heading--silver"
             data-reveal
-            data-build-node="text"
           >
             Verified foundations &amp; credentials.
           </h2>
@@ -44,7 +43,7 @@ export function CertificationsSection() {
           }}
         >
           {CERTIFICATIONS.map((cert, idx) => (
-            <div key={cert.id} data-reveal data-build-node="card">
+            <div key={cert.id} data-reveal>
               <LiquidGlassPanel
                 elevation="subtle"
                 style={{

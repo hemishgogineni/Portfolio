@@ -25,20 +25,20 @@ interface SwarmCursor {
 }
 
 const SWARM_CURSORS: SwarmCursor[] = [
-  { color: '#FFFFFF' },
-  { color: '#A31C1B' },
-  { color: '#9EC0AE' },
-  { color: '#CF2A28', isBeam: true },
-  { color: '#78B097' },
-  { color: '#F5F4F0' },
-  { color: '#A31C1B' },
-  { color: '#B2BCB6', isBeam: true },
-  { color: '#9EC0AE' },
-  { color: '#CF2A28' },
-  { color: '#589477' },
-  { color: '#F5F4F0' },
-  { color: '#A31C1B', isBeam: true },
-  { color: '#9EC0AE' },
+  { color: '#17645F' },
+  { color: '#FF6845' },
+  { color: '#0D3B38' },
+  { color: '#FF7F61', isBeam: true },
+  { color: '#17645F' },
+  { color: '#2E807A' },
+  { color: '#FF6845' },
+  { color: '#17645F', isBeam: true },
+  { color: '#F25330' },
+  { color: '#0F3A37' },
+  { color: '#FF6845' },
+  { color: '#17645F' },
+  { color: '#FF6845', isBeam: true },
+  { color: '#2E807A' },
 ];
 
 const POOL_BOXES = [0, 1, 2, 3];
@@ -56,7 +56,7 @@ function CursorArrowSvg({ color }: { color: string }) {
       <path
         d="M2.2 1.8L15.6 10.1L9.1 11.4L6.1 17.5L2.2 1.8Z"
         fill={color}
-        stroke="#06110C"
+        stroke="#F3EEE8"
         strokeWidth="1.35"
         strokeLinejoin="round"
       />
@@ -241,13 +241,13 @@ export function MultiCursorAgenticBuild() {
     };
 
     const runTour = async () => {
-      // Phase 0: Initialization beat ("HG" badge + scanning swarm like Frame 1)
+      // Phase 0: Initialization beat ("HG" badge + scanning swarm)
       setShowInitBadge(true);
-      await scaledWait(680);
+      await scaledWait(460);
       if (cancelled) return;
       setShowInitBadge(false);
 
-      // Gather all buildable nodes in exact DOM document order
+      // Gather buildable homepage nodes ONLY
       const allNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-build-node]')).sort(
         (a, b) =>
           a.getBoundingClientRect().top + window.scrollY - (b.getBoundingClientRect().top + window.scrollY)
@@ -276,20 +276,7 @@ export function MultiCursorAgenticBuild() {
       for (let w = 0; w < waves.length; w++) {
         if (cancelled) return;
         const wave = waves[w];
-        const firstNode = wave[0];
-        const rectBefore = firstNode.getBoundingClientRect();
         const vh = window.innerHeight;
-
-        // Smoothly scroll whenever the next wave lies outside comfortable central viewport zone
-        if (rectBefore.bottom > vh * 0.78 || rectBefore.top < vh * 0.1) {
-          const desiredAbsY = firstNode.getBoundingClientRect().top + window.scrollY - vh * 0.34;
-          // While scrolling, make cursors sweep smoothly with the scroll movement
-          for (let c = 0; c < visibleCursorCount; c++) {
-            targets[c].y = vh * (0.28 + (c % 4) * 0.14);
-          }
-          await smoothScrollTo(desiredAbsY, 540);
-          if (cancelled) return;
-        }
 
         // Draw live wireframe selection boxes & dispatch cursors onto exact DOM rects
         hideBoxes();
@@ -382,12 +369,13 @@ export function MultiCursorAgenticBuild() {
       await scaledWait(540);
       if (cancelled) return;
 
-      // Remove tour lock and unmount all swarm cursors before returning smoothly to top (y = 0)
+      // Remove tour lock and unmount all swarm cursors cleanly on homepage
       setSwarmDismissed(true);
       document.documentElement.classList.remove('agentic-tour-active');
-
-      await smoothScrollTo(0, 1400);
-      if (cancelled) return;
+      if (window.scrollY > 4) {
+        await smoothScrollTo(0, 600);
+        if (cancelled) return;
+      }
 
       window.scrollTo(0, 0);
       scrollState.progress = 0;
@@ -448,9 +436,9 @@ export function MultiCursorAgenticBuild() {
               justifyContent: 'center',
               fontFamily: 'var(--font-display)',
               fontSize: '0.95rem',
-              fontWeight: 600,
+              fontWeight: 700,
               letterSpacing: '0.08em',
-              color: 'var(--highlight)',
+              color: '#17645F',
               pointerEvents: 'none',
             }}
           >
@@ -556,7 +544,7 @@ export function MultiCursorAgenticBuild() {
             >
               {/* Colored Swarm Dots */}
               <span style={{ display: 'inline-flex', alignItems: 'center' }} aria-hidden="true">
-                {['#171717', '#9EC0AE', '#F5F4F0', '#CF2A28', '#A31C1B'].map((dotColor, i) => (
+                {['#17645F', '#2E807A', '#F3EEE8', '#FF7F61', '#FF6845'].map((dotColor, i) => (
                   <span
                     key={i}
                     style={{
@@ -564,7 +552,7 @@ export function MultiCursorAgenticBuild() {
                       height: '7px',
                       borderRadius: '999px',
                       background: dotColor,
-                      border: '1px solid #06110C',
+                      border: '1px solid #F3EEE8',
                       marginLeft: i === 0 ? 0 : '-2px',
                     }}
                   />
@@ -591,7 +579,7 @@ export function MultiCursorAgenticBuild() {
                 style={{
                   width: '44px',
                   height: '2px',
-                  background: 'rgba(255,255,255,0.14)',
+                  background: 'rgba(23, 100, 95, 0.16)',
                   borderRadius: '999px',
                   overflow: 'hidden',
                   flexShrink: 0,
@@ -603,7 +591,7 @@ export function MultiCursorAgenticBuild() {
                     display: 'block',
                     width: '100%',
                     height: '100%',
-                    background: 'linear-gradient(90deg, #9EC0AE 0%, #A31C1B 60%, #CF2A28 100%)',
+                    background: 'linear-gradient(90deg, #17645F 0%, #FF6845 100%)',
                     transformOrigin: 'left center',
                     transform: `scaleX(${status === 'completed' ? 1 : progressFraction})`,
                     transition: 'transform 0.15s ease',
@@ -619,11 +607,11 @@ export function MultiCursorAgenticBuild() {
                     style={{
                       padding: '0.24rem 0.55rem',
                       borderRadius: 'var(--radius-pill)',
-                      background: 'rgba(255,255,255,0.08)',
-                      border: '1px solid rgba(255,255,255,0.14)',
+                      background: 'var(--chip-bg)',
+                      border: '1px solid var(--chip-border)',
                       fontFamily: 'var(--font-editorial)',
                       fontSize: '0.64rem',
-                      color: 'var(--highlight)',
+                      color: 'var(--text-primary)',
                     }}
                   >
                     {speed}x
@@ -634,8 +622,8 @@ export function MultiCursorAgenticBuild() {
                     style={{
                       padding: '0.26rem 0.72rem',
                       borderRadius: 'var(--radius-pill)',
-                      background: 'rgba(163, 28, 27, 0.34)',
-                      border: '1px solid rgba(163, 28, 27, 0.72)',
+                      background: '#FF6845',
+                      border: '1px solid rgba(255, 104, 69, 0.9)',
                       fontFamily: 'var(--font-editorial)',
                       fontSize: '0.64rem',
                       fontWeight: 600,
@@ -657,8 +645,8 @@ export function MultiCursorAgenticBuild() {
                     style={{
                       padding: '0.26rem 0.68rem',
                       borderRadius: 'var(--radius-pill)',
-                      background: 'rgba(255,255,255,0.12)',
-                      border: '1px solid rgba(255,255,255,0.2)',
+                      background: '#17645F',
+                      border: '1px solid #17645F',
                       fontFamily: 'var(--font-editorial)',
                       fontSize: '0.64rem',
                       color: '#FFFFFF',
@@ -675,8 +663,8 @@ export function MultiCursorAgenticBuild() {
                     style={{
                       padding: '0.26rem 0.68rem',
                       borderRadius: 'var(--radius-pill)',
-                      background: 'rgba(255,255,255,0.06)',
-                      border: '1px solid rgba(255,255,255,0.14)',
+                      background: 'var(--chip-bg)',
+                      border: '1px solid var(--chip-border)',
                       fontFamily: 'var(--font-editorial)',
                       fontSize: '0.64rem',
                       color: 'var(--metallic-silver)',

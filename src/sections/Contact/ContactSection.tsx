@@ -35,7 +35,7 @@ export function ContactSection() {
       <div className="section-container">
         <div className="silver-divider" style={{ marginBottom: 'clamp(3rem, 6vh, 5rem)' }} />
 
-        <div data-reveal data-build-node="card">
+        <div data-reveal>
           <LiquidGlassPanel
             elevation="elevated"
             style={{
@@ -46,7 +46,7 @@ export function ContactSection() {
               textAlign: 'center',
             }}
           >
-            {/* Atmospheric Architectural Backdrop */}
+            {/* Subtle Architectural Backdrop */}
             <img
               src={campusCorridorImg}
               alt=""
@@ -58,8 +58,8 @@ export function ContactSection() {
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                opacity: 0.12,
-                filter: 'grayscale(1) contrast(1.15)',
+                opacity: 0.08,
+                filter: 'grayscale(1) contrast(1.05)',
                 pointerEvents: 'none',
                 maskImage: 'radial-gradient(circle at 50% 45%, black 5%, transparent 78%)',
                 WebkitMaskImage: 'radial-gradient(circle at 50% 45%, black 5%, transparent 78%)',
@@ -67,7 +67,7 @@ export function ContactSection() {
             />
 
             <div style={{ position: 'relative', zIndex: 2 }}>
-              <p className="section-eyebrow" style={{ justifyContent: 'center' }} data-build-node="text">
+              <p className="section-eyebrow" style={{ justifyContent: 'center' }}>
                 <span className="section-eyebrow__index">08</span>
                 <span className="section-eyebrow__rule" />
                 <span>Contact</span>
@@ -76,7 +76,6 @@ export function ContactSection() {
               <h2
                 id="contact-heading"
                 className="section-heading section-heading--silver"
-                data-build-node="text"
                 style={{
                   marginInline: 'auto',
                   maxWidth: '16ch',
@@ -87,7 +86,6 @@ export function ContactSection() {
               </h2>
 
               <p
-                data-build-node="text"
                 style={{
                   marginTop: '1.35rem',
                   marginInline: 'auto',
@@ -101,7 +99,6 @@ export function ContactSection() {
               </p>
 
               <div
-                data-build-node="box"
                 style={{
                   marginTop: '2.25rem',
                   display: 'flex',

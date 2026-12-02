@@ -20,20 +20,20 @@ export function ExperienceSection() {
         <div className="silver-divider" style={{ marginBottom: 'clamp(3rem, 6vh, 5rem)' }} />
 
         <div style={{ marginBottom: 'clamp(2.5rem, 5vh, 3.5rem)' }}>
-          <p className="section-eyebrow" data-reveal data-build-node="text">
+          <p className="section-eyebrow" data-reveal>
             <span className="section-eyebrow__index">03</span>
             <span className="section-eyebrow__rule" />
             <span>Experience</span>
           </p>
-          <h2 id="experience-heading" className="section-heading section-heading--silver" data-reveal data-build-node="text">
+          <h2 id="experience-heading" className="section-heading section-heading--silver" data-reveal>
             Applied engineering &amp; craft.
           </h2>
-          <p className="section-lead" data-reveal data-build-node="text">
+          <p className="section-lead" data-reveal>
             Select any milestone along the timeline to inspect technical focus, deliverables, and stack architecture.
           </p>
         </div>
 
-        <div data-reveal data-build-node="card">
+        <div data-reveal>
           <InteractiveTimeline entries={EXPERIENCE} />
         </div>
       </div>

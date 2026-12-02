@@ -3,8 +3,6 @@ import { Canvas } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import { useDeviceCapabilities } from '../../hooks/useDeviceCapabilities';
 import { useWebGLSupport } from '../../hooks/useWebGLSupport';
-import { ParticleTypography } from '../ParticleIntro/ParticleTypography';
-import { AmbientParticleField } from './AmbientParticleField';
 import { ScrollCameraRig } from './ScrollCameraRig';
 import { SpatialMonuments } from './SpatialMonuments';
 
@@ -40,7 +38,7 @@ function SpatialFallbackBackdrop() {
         inset: 0,
         zIndex: 'var(--z-webgl)',
         background:
-          'radial-gradient(circle at 65% 28%, rgba(163, 28, 27, 0.2) 0%, rgba(23, 23, 23, 0.52) 40%, #06110C 78%)',
+          'radial-gradient(circle at 65% 24%, rgba(255, 104, 69, 0.08) 0%, rgba(23, 100, 95, 0.05) 45%, #F3EEE8 82%)',
         pointerEvents: 'none',
       }}
     />
@@ -55,7 +53,7 @@ export function SpatialCanvas() {
     return <SpatialFallbackBackdrop />;
   }
 
-  const maxDpr = particleTier === 'high' ? 1.75 : particleTier === 'medium' ? 1.4 : 1.15;
+  const maxDpr = particleTier === 'high' ? 1.45 : particleTier === 'medium' ? 1.25 : 1.05;
 
   return (
     <WebGLErrorBoundary fallback={<SpatialFallbackBackdrop />}>
@@ -81,36 +79,36 @@ export function SpatialCanvas() {
             stencil: false,
           }}
         >
-          <color attach="background" args={['#06110C']} />
-          <fog attach="fog" args={['#06110C', 10, 38]} />
+          <color attach="background" args={['#F3EEE8']} />
+          <fog attach="fog" args={['#F3EEE8', 11, 36]} />
 
-          {/* Charcoal, Forest Green & Crimson Studio Lighting */}
-          <ambientLight intensity={0.36} color="#4A8B6E" />
-          <directionalLight position={[6, 8, 6]} intensity={2.0} color="#F5F4F0" />
-          <directionalLight position={[-6, -4, -3]} intensity={1.35} color="#A31C1B" />
+          {/* Warm Ivory, Deep Teal Green & Coral Orange Studio Lighting */}
+          <ambientLight intensity={0.88} color="#F3EEE8" />
+          <directionalLight position={[6, 8, 6]} intensity={1.7} color="#FFFFFF" />
+          <directionalLight position={[-6, -4, -3]} intensity={0.85} color="#FF6845" />
 
-          {/* Procedural Metallic Studio Reflections (Zero External Assets) */}
-          <Environment resolution={128} frames={1}>
+          {/* Procedural Light Studio Reflections */}
+          <Environment resolution={96} frames={1}>
             <Lightformer
               form="rect"
-              intensity={2.8}
-              color="#F5F4F0"
-              scale={[10, 1.5, 1]}
+              intensity={2.4}
+              color="#FFFFFF"
+              scale={[10, 2, 1]}
               position={[0, 6, -4]}
               rotation={[Math.PI / 3, 0, 0]}
             />
             <Lightformer
               form="rect"
-              intensity={2.2}
-              color="#3C7A5D"
+              intensity={1.9}
+              color="#17645F"
               scale={[9, 5, 1]}
               position={[-6, 0, 2]}
               rotation={[0, Math.PI / 2, 0]}
             />
             <Lightformer
               form="ring"
-              intensity={2.2}
-              color="#A31C1B"
+              intensity={1.7}
+              color="#FF6845"
               scale={5}
               position={[5, -3, -2]}
               rotation={[0, -Math.PI / 3, 0]}
@@ -118,14 +116,6 @@ export function SpatialCanvas() {
           </Environment>
 
           <ScrollCameraRig prefersReducedMotion={prefersReducedMotion} />
-          <ParticleTypography
-            particleTier={particleTier}
-            prefersReducedMotion={prefersReducedMotion}
-          />
-          <AmbientParticleField
-            particleTier={particleTier}
-            prefersReducedMotion={prefersReducedMotion}
-          />
           <SpatialMonuments
             prefersReducedMotion={prefersReducedMotion}
             isLowTier={particleTier === 'low'}

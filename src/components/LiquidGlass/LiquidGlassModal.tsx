@@ -66,7 +66,7 @@ export function LiquidGlassModal({
             alignItems: 'center',
             justifyContent: 'center',
             padding: fullViewport ? 'clamp(0.75rem, 2.5vw, 2rem)' : 'clamp(1rem, 3vw, 2.5rem)',
-            background: 'rgba(6, 17, 12, 0.86)',
+            background: 'rgba(243, 238, 232, 0.82)',
             backdropFilter: 'blur(18px)',
             WebkitBackdropFilter: 'blur(18px)',
           }}

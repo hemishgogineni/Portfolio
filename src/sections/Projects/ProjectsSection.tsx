@@ -72,7 +72,7 @@ export function ProjectsSection() {
           }}
         >
           <div>
-            <p className="section-eyebrow" data-reveal data-build-node="text">
+            <p className="section-eyebrow" data-reveal>
               <span className="section-eyebrow__index">02</span>
               <span className="section-eyebrow__rule" />
               <span>Projects</span>
@@ -81,7 +81,6 @@ export function ProjectsSection() {
               id="projects-heading"
               className="section-heading section-heading--silver"
               data-reveal
-              data-build-node="text"
             >
               Selected systems &amp; applied research.
             </h2>
@@ -90,7 +89,6 @@ export function ProjectsSection() {
           <p
             className="section-lead"
             data-reveal
-            data-build-node="text"
             style={{ marginTop: 0, maxWidth: '30rem', fontSize: 'var(--text-base)' }}
           >
             Engineering work spanning machine learning inference, adaptive simulation, algorithmic graphs, endurance data analytics, and federated spatial computing.
@@ -98,7 +96,7 @@ export function ProjectsSection() {
         </div>
 
         {/* Flagship Architecture Showcase (Project 01 with Interactive Layer Switcher) */}
-        <div data-reveal data-build-node="card" style={{ marginBottom: 'clamp(2.25rem, 4vw, 3.25rem)' }}>
+        <div data-reveal style={{ marginBottom: 'clamp(2.25rem, 4vw, 3.25rem)' }}>
           <LiquidGlassPanel
             elevation="elevated"
             style={{
@@ -193,8 +191,8 @@ export function ProjectsSection() {
                           style={{
                             padding: '0.55rem 0.8rem',
                             borderRadius: 'var(--radius-sm)',
-                            background: 'rgba(255,255,255,0.04)',
-                            border: '1px solid rgba(255,255,255,0.08)',
+                            background: 'var(--chip-bg)',
+                            border: '1px solid var(--chip-border)',
                             fontSize: '0.8rem',
                             color: 'var(--text-primary)',
                           }}
@@ -213,8 +211,8 @@ export function ProjectsSection() {
                             fontSize: '0.78rem',
                             padding: '0.35rem 0.85rem',
                             borderRadius: 'var(--radius-pill)',
-                            background: 'rgba(255,255,255,0.06)',
-                            border: '1px solid rgba(255,255,255,0.12)',
+                            background: 'var(--chip-bg)',
+                            border: '1px solid var(--chip-border)',
                             color: 'var(--metallic-silver)',
                           }}
                         >
@@ -249,7 +247,6 @@ export function ProjectsSection() {
         {/* Systems Matrix Header & Category Filter */}
         <div
           data-reveal
-          data-build-node="box"
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -313,7 +310,7 @@ export function ProjectsSection() {
           }}
         >
           {(activeFilter === 'All Systems (5)' ? PROJECTS.slice(1) : matrixProjects).map((project) => (
-            <div key={project.id} data-reveal data-build-node="card">
+            <div key={project.id} data-reveal>
               <ProjectCard
                 project={project}
                 onInspect={(p) => {
@@ -400,8 +397,8 @@ export function ProjectsSection() {
                     style={{
                       padding: '0.7rem 0.9rem',
                       borderRadius: 'var(--radius-sm)',
-                      background: 'rgba(255,255,255,0.035)',
-                      border: '1px solid rgba(255,255,255,0.08)',
+                      background: 'var(--chip-bg)',
+                      border: '1px solid var(--chip-border)',
                       fontSize: 'var(--text-sm)',
                       color: 'var(--text-primary)',
                     }}
@@ -433,8 +430,8 @@ export function ProjectsSection() {
                       fontSize: '0.76rem',
                       padding: '0.32rem 0.8rem',
                       borderRadius: 'var(--radius-pill)',
-                      background: 'rgba(255,255,255,0.06)',
-                      border: '1px solid rgba(255,255,255,0.12)',
+                      background: 'var(--chip-bg)',
+                      border: '1px solid var(--chip-border)',
                       color: 'var(--metallic-silver)',
                     }}
                   >
@@ -451,7 +448,7 @@ export function ProjectsSection() {
                 alignItems: 'center',
                 gap: '0.75rem',
                 paddingTop: '1rem',
-                borderTop: '1px solid rgba(255,255,255,0.08)',
+                borderTop: '1px solid var(--border-subtle)',
               }}
             >
               <LiquidGlassButton

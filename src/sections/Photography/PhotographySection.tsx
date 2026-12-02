@@ -34,7 +34,7 @@ export function PhotographySection() {
           }}
         >
           <div>
-            <p className="section-eyebrow" data-reveal data-build-node="text">
+            <p className="section-eyebrow" data-reveal>
               <span className="section-eyebrow__index">07</span>
               <span className="section-eyebrow__rule" />
               <span>Photography &amp; Interests</span>
@@ -43,13 +43,12 @@ export function PhotographySection() {
               id="photography-heading"
               className="section-heading section-heading--silver"
               data-reveal
-              data-build-node="text"
             >
               Light, stillness &amp; endurance.
             </h2>
           </div>
 
-          <div data-reveal data-build-node="text" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.85rem', maxWidth: '30rem' }}>
+          <div data-reveal style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.85rem', maxWidth: '30rem' }}>
             <p className="section-lead" style={{ marginTop: 0, fontSize: 'var(--text-base)' }}>
               Original frames captured across mountain ridgelines, campus symmetry, trail miles, and quiet moments. Hover any frame to reveal full color, or open the viewer to switch tones.
             </p>
@@ -69,7 +68,7 @@ export function PhotographySection() {
           </div>
         </div>
 
-        <div data-reveal data-build-node="card">
+        <div data-reveal>
           <PhotographyGallery />
         </div>
 
@@ -79,7 +78,7 @@ export function PhotographySection() {
           style={{
             marginTop: '3.25rem',
             paddingTop: '1.75rem',
-            borderTop: '1px solid rgba(255,255,255,0.08)',
+            borderTop: '1px solid var(--border-subtle)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -106,8 +105,8 @@ export function PhotographySection() {
                   fontSize: '0.78rem',
                   padding: '0.32rem 0.78rem',
                   borderRadius: 'var(--radius-pill)',
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.09)',
+                  background: 'var(--chip-bg)',
+                  border: '1px solid var(--chip-border)',
                   color: 'var(--metallic-silver)',
                 }}
               >

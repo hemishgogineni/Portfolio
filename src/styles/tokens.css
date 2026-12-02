@@ -1,38 +1,40 @@
 :root {
-  /* Charcoal Black (#171717), Forest Green (#06110C) & Crimson Red (#A31C1B) Palette */
-  --bg-primary: #06110c;
-  --bg-secondary: #0b1812;
-  --surface: #171717;
-  --surface-elevated: #1e211f;
-  --text-primary: #f5f4f0;
-  --text-secondary: #b2bcb6;
-  --text-muted: #707d76;
-  --metallic-silver: #9ec0ae;
-  --highlight: #ffffff;
-  --charcoal: #171717;
-  --forest: #06110c;
-  --crimson: #a31c1b;
-  --crimson-bright: #cf2a28;
-  --crimson-glow: rgba(163, 28, 27, 0.42);
-  --forest-glow: rgba(24, 66, 46, 0.36);
-  --border: rgba(158, 192, 174, 0.16);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(163, 28, 27, 0.56);
+  /* Warm Ivory (#F3EEE8), Deep Teal Green (#17645F) & Coral Orange (#FF6845) Palette */
+  --bg-primary: #f3eee8;
+  --bg-secondary: #ebe3da;
+  --surface: rgba(255, 252, 247, 0.76);
+  --surface-elevated: rgba(255, 253, 250, 0.9);
+  --text-primary: #0f3a37;
+  --text-secondary: #375c58;
+  --text-muted: #65807c;
+  --metallic-silver: #17645f;
+  --highlight: #092422;
+  --ivory: #f3eee8;
+  --teal: #17645f;
+  --teal-deep: #0d3b38;
+  --coral: #ff6845;
+  --coral-bright: #ff7f61;
+  --coral-glow: rgba(255, 104, 69, 0.34);
+  --teal-glow: rgba(23, 100, 95, 0.22);
+  --chip-bg: rgba(23, 100, 95, 0.08);
+  --chip-border: rgba(23, 100, 95, 0.2);
+  --photo-ink: #f3eee8;
+  --photo-ink-muted: #d7e4df;
+  --border: rgba(23, 100, 95, 0.16);
+  --border-subtle: rgba(23, 100, 95, 0.1);
+  --border-strong: rgba(23, 100, 95, 0.32);
 
-  /* Editorial Chalk-Sage Typography & Charcoal-Forest-Crimson Hairlines */
+  /* Editorial Deep Teal Headings & Ivory-Coral Hairlines */
   --silver-gradient-text: linear-gradient(
     180deg,
-    #ffffff 0%,
-    #f5f4f0 50%,
-    #b2bcb6 88%,
-    #8fa699 100%
+    #17645f 0%,
+    #0e423e 100%
   );
   --silver-hairline: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(163, 28, 27, 0.72) 18%,
-    rgba(158, 192, 174, 0.42) 52%,
-    rgba(23, 23, 23, 0.85) 84%,
+    rgba(255, 104, 69, 0.65) 18%,
+    rgba(23, 100, 95, 0.32) 54%,
     transparent 100%
   );
 

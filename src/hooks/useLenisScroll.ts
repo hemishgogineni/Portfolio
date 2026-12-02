@@ -38,9 +38,9 @@ export function useLenisScroll(disabled: boolean): void {
     }
 
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.14,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 1.05,
       touchMultiplier: 1.4,
     });
 

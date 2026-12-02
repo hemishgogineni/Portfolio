@@ -20,9 +20,9 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
   const obsidianMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#171717',
-        metalness: 0.9,
-        roughness: 0.24,
+        color: '#17645F',
+        metalness: 0.45,
+        roughness: 0.35,
       }),
     []
   );
@@ -30,9 +30,9 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
   const chromeMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#B8C9C0',
-        metalness: 0.96,
-        roughness: 0.14,
+        color: '#FF6845',
+        metalness: 0.55,
+        roughness: 0.25,
       }),
     []
   );
@@ -40,13 +40,13 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
   const glassMetalMaterial = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: '#0D261B',
-        metalness: 0.22,
-        roughness: 0.12,
-        transmission: 0.45,
+        color: '#D5E4E0',
+        metalness: 0.1,
+        roughness: 0.18,
+        transmission: 0.35,
         transparent: true,
-        opacity: 0.65,
-        reflectivity: 0.95,
+        opacity: 0.52,
+        reflectivity: 0.85,
       }),
     []
   );
@@ -71,46 +71,48 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
     return { researchNodes: nodes, researchEdges: edges };
   }, []);
 
+  const rootGroupRef = useRef<THREE.Group>(null);
+
   useFrame((state, rawDelta) => {
     if (prefersReducedMotion) return;
     const t = state.clock.elapsedTime;
     const dt = Math.min(rawDelta, 0.05);
-    const scrollPhase = scrollState.progress * Math.PI * 2;
+
+    // Keep Hero backdrop crystal-clear Warm Ivory behind the giant Teal display name & cutout
+    if (rootGroupRef.current) {
+      rootGroupRef.current.visible = scrollState.progress > 0.035;
+    }
 
     if (aboutGroupRef.current) {
-      aboutGroupRef.current.rotation.y = Math.sin(t * 0.2) * 0.18 + scrollPhase * 0.85;
-      aboutGroupRef.current.rotation.x = Math.cos(t * 0.15) * 0.08 + scrollPhase * 0.25;
+      aboutGroupRef.current.rotation.y = Math.sin(t * 0.2) * 0.18;
+      aboutGroupRef.current.rotation.x = Math.cos(t * 0.15) * 0.08;
     }
 
     if (projectsGroupRef.current) {
-      projectsGroupRef.current.rotation.z = Math.sin(t * 0.14) * 0.06 + (scrollState.progress - 0.28) * 0.45;
-      projectsGroupRef.current.rotation.y = (scrollState.progress - 0.28) * 0.7;
+      projectsGroupRef.current.rotation.z = Math.sin(t * 0.14) * 0.06;
     }
 
     if (experienceGroupRef.current) {
-      experienceGroupRef.current.rotation.y = Math.sin(t * 0.12) * 0.09 + scrollPhase * 0.4;
+      experienceGroupRef.current.rotation.y = Math.sin(t * 0.12) * 0.09;
     }
 
     if (researchGroupRef.current) {
       researchGroupRef.current.rotation.y += dt * 0.14;
-      researchGroupRef.current.rotation.z = scrollPhase * 0.5;
-      researchGroupRef.current.rotation.x = Math.sin(t * 0.22) * 0.1 + (scrollState.progress - 0.55) * 0.5;
+      researchGroupRef.current.rotation.x = Math.sin(t * 0.22) * 0.1;
     }
 
     if (photographyGroupRef.current) {
       photographyGroupRef.current.rotation.z += dt * 0.05;
-      photographyGroupRef.current.rotation.y = Math.sin(scrollPhase * 0.65) * 0.35;
     }
 
     if (contactCoreRef.current) {
       contactCoreRef.current.rotation.y += dt * 0.22;
-      contactCoreRef.current.rotation.z = scrollPhase * 0.45;
       contactCoreRef.current.rotation.x = Math.sin(t * 0.35) * 0.16;
     }
   });
 
   return (
-    <group>
+    <group ref={rootGroupRef}>
       {/* ABOUT WAYPOINT: Floating abstract silver monoliths & gyroscope rings */}
       <group ref={aboutGroupRef} position={[0.4, -4.6, -7.8]}>
         <mesh material={chromeMaterial} position={[-2.2, 0.6, -1.2]} rotation={[0.4, 0.6, 0.2]}>
@@ -175,9 +177,9 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
           <Line
             key={idx}
             points={[a, b]}
-            color={idx % 2 === 0 ? '#9EC0AE' : '#A31C1B'}
+            color={idx % 2 === 0 ? '#17645F' : '#FF6845'}
             transparent
-            opacity={0.45}
+            opacity={0.4}
             lineWidth={1}
           />
         ))}
@@ -210,10 +212,10 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
         ))}
       </group>
 
-      {/* CONTACT WAYPOINT: Dual-tone Forest Emerald & Crimson Red focal core */}
+      {/* CONTACT WAYPOINT: Warm Ivory, Deep Teal & Coral focal core */}
       <group ref={contactCoreRef} position={[0, -23.5, -59.2]}>
-        <pointLight color="#A31C1B" intensity={4.0} distance={16} decay={2} position={[1.4, 0.9, 2.4]} />
-        <pointLight color="#3C7A5D" intensity={3.4} distance={15} decay={2} position={[-1.4, -0.6, 2.2]} />
+        <pointLight color="#FF6845" intensity={3.2} distance={16} decay={2} position={[1.4, 0.9, 2.4]} />
+        <pointLight color="#17645F" intensity={3.0} distance={15} decay={2} position={[-1.4, -0.6, 2.2]} />
         <mesh material={chromeMaterial}>
           <torusKnotGeometry args={[1.05, 0.24, isLowTier ? 64 : 128, isLowTier ? 16 : 28]} />
         </mesh>

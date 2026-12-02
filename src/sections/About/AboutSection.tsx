@@ -29,19 +29,18 @@ export function AboutSection() {
         >
           {/* Left Narrative Column */}
           <div>
-            <p className="section-eyebrow" data-reveal data-build-node="text">
+            <p className="section-eyebrow" data-reveal>
               <span className="section-eyebrow__index">01</span>
               <span className="section-eyebrow__rule" />
               <span>About</span>
             </p>
 
-            <h2 id="about-heading" className="section-heading section-heading--silver" data-reveal data-build-node="text">
+            <h2 id="about-heading" className="section-heading section-heading--silver" data-reveal>
               Intelligence built with human restraint.
             </h2>
 
             <div
               data-reveal
-              data-build-node="box"
               style={{
                 display: 'inline-flex',
                 flexWrap: 'wrap',
@@ -50,8 +49,8 @@ export function AboutSection() {
                 marginTop: '1.65rem',
                 padding: '0.65rem 1rem',
                 borderRadius: 'var(--radius-pill)',
-                background: 'rgba(23, 23, 23, 0.82)',
-                border: '1px solid var(--border)',
+                background: 'var(--chip-bg)',
+                border: '1px solid var(--chip-border)',
               }}
             >
               <span
@@ -64,7 +63,7 @@ export function AboutSection() {
                   color: 'var(--text-primary)',
                 }}
               >
-                <GraduationCap size={15} color="#A31C1B" />
+                <GraduationCap size={15} color="#FF6845" />
                 {PROFILE.education.degree} · {PROFILE.education.institution}
               </span>
               <span
@@ -86,7 +85,6 @@ export function AboutSection() {
                 <p
                   key={i}
                   data-reveal
-                  data-build-node="text"
                   style={{
                     fontSize: 'var(--text-base)',
                     lineHeight: 1.75,
@@ -100,7 +98,7 @@ export function AboutSection() {
             </div>
 
             {/* Personal Pillars Matrix */}
-            <div data-reveal data-build-node="card" style={{ marginTop: '2.25rem' }}>
+            <div data-reveal style={{ marginTop: '2.25rem' }}>
               <LiquidGlassPanel
                 elevation="subtle"
                 style={{
@@ -176,7 +174,7 @@ export function AboutSection() {
           </div>
 
           {/* Right Campus Editorial Portrait */}
-          <div data-reveal data-build-node="card">
+          <div data-reveal>
             <div ref={portraitRef} className="jelly-surface">
               <LiquidGlassPanel
                 elevation="elevated"
@@ -192,7 +190,7 @@ export function AboutSection() {
                     aspectRatio: '3 / 4',
                     borderRadius: 'calc(var(--radius-lg) - 8px)',
                     overflow: 'hidden',
-                    background: 'var(--surface)',
+                    background: '#17645F',
                   }}
                 >
                   <img
@@ -214,7 +212,7 @@ export function AboutSection() {
                       position: 'absolute',
                       inset: 0,
                       background:
-                        'linear-gradient(180deg, transparent 52%, rgba(6, 17, 12, 0.9) 100%)',
+                        'linear-gradient(180deg, transparent 52%, rgba(15, 58, 55, 0.88) 100%)',
                     }}
                   />
                   <div
@@ -236,7 +234,7 @@ export function AboutSection() {
                           fontSize: '0.66rem',
                           letterSpacing: '0.2em',
                           textTransform: 'uppercase',
-                          color: 'var(--metallic-silver)',
+                          color: 'var(--photo-ink-muted)',
                         }}
                       >
                         {PROFILE.education.institution}
@@ -247,7 +245,7 @@ export function AboutSection() {
                           fontFamily: 'var(--font-display)',
                           fontSize: '1.05rem',
                           fontWeight: 500,
-                          color: 'var(--text-primary)',
+                          color: 'var(--photo-ink)',
                         }}
                       >
                         {PROFILE.name}
@@ -256,7 +254,7 @@ export function AboutSection() {
                     <span
                       style={{
                         fontSize: '0.72rem',
-                        color: 'var(--metallic-silver)',
+                        color: 'var(--photo-ink-muted)',
                         letterSpacing: '0.06em',
                       }}
                     >

@@ -49,7 +49,7 @@ export function HeroIntroOverlay() {
           transition={{ delay: 0.2, duration: 0.4 }}
           style={{
             position: 'absolute',
-            top: 'clamp(4.75rem, 9vh, 6rem)',
+            top: 'clamp(4.6rem, 8.5vh, 5.4rem)',
             right: 'var(--gutter)',
             zIndex: 18,
           }}
@@ -58,13 +58,12 @@ export function HeroIntroOverlay() {
             type="button"
             onClick={replayIntroSequence}
             className="lg-surface lg-btn lg-btn--ghost lg-btn--sm"
-            data-cursor-label="REPLAY"
             style={{
-              padding: '0.45rem 0.9rem',
-              fontSize: '0.66rem',
+              padding: '0.42rem 0.85rem',
+              fontSize: '0.64rem',
               letterSpacing: '0.14em',
               textTransform: 'uppercase',
-              color: 'var(--metallic-silver)',
+              color: 'var(--teal)',
             }}
           >
             <span

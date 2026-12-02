@@ -15,12 +15,12 @@ export function SkillsSection() {
         <div className="silver-divider" style={{ marginBottom: 'clamp(3rem, 6vh, 5rem)' }} />
 
         <div style={{ marginBottom: 'clamp(2.5rem, 5vh, 3.5rem)' }}>
-          <p className="section-eyebrow" data-reveal data-build-node="text">
+          <p className="section-eyebrow" data-reveal>
             <span className="section-eyebrow__index">05</span>
             <span className="section-eyebrow__rule" />
             <span>Technical Skills</span>
           </p>
-          <h2 id="skills-heading" className="section-heading section-heading--silver" data-reveal data-build-node="text">
+          <h2 id="skills-heading" className="section-heading section-heading--silver" data-reveal>
             Core languages, frameworks &amp; tooling.
           </h2>
         </div>
@@ -33,7 +33,7 @@ export function SkillsSection() {
           }}
         >
           {SKILL_GROUPS.map((group, idx) => (
-            <div key={group.id} data-reveal data-build-node="card">
+            <div key={group.id} data-reveal>
               <LiquidGlassPanel
                 style={{
                   borderRadius: 'var(--radius-md)',
@@ -99,8 +99,8 @@ export function SkillsSection() {
                         fontWeight: 450,
                         padding: '0.38rem 0.82rem',
                         borderRadius: 'var(--radius-pill)',
-                        background: 'rgba(255, 255, 255, 0.05)',
-                        border: '1px solid rgba(255, 255, 255, 0.11)',
+                        background: 'var(--chip-bg)',
+                        border: '1px solid var(--chip-border)',
                         color: 'var(--text-primary)',
                       }}
                     >

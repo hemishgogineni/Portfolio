@@ -68,7 +68,7 @@
   background: linear-gradient(
     180deg,
     transparent 42%,
-    rgba(6, 17, 12, 0.9) 100%
+    rgba(13, 59, 56, 0.88) 100%
   );
   opacity: 0.94;
   transition: opacity 0.35s ease;
@@ -80,7 +80,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--metallic-silver);
+  color: var(--photo-ink-muted);
 }
 
 .photo-tile__title {
@@ -88,7 +88,7 @@
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--photo-ink);
 }
 
 .photo-tile__expand {
@@ -98,14 +98,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(23, 23, 23, 0.8);
-  border: 1px solid rgba(158, 192, 174, 0.22);
-  color: var(--text-primary);
+  background: rgba(15, 58, 55, 0.78);
+  border: 1px solid rgba(243, 238, 232, 0.35);
+  color: #ffffff;
   flex-shrink: 0;
   transition: transform 0.35s ease, background 0.3s ease;
 }
 
 .photo-tile:hover .photo-tile__expand {
   transform: scale(1.08);
-  background: rgba(163, 28, 27, 0.85);
+  background: #ff6845;
 }

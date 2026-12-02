@@ -38,7 +38,7 @@ export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {
             bottom: '0.5rem',
             width: '1px',
             background:
-              'linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(199,201,206,0.18) 65%, transparent 100%)',
+              'linear-gradient(180deg, #17645F 0%, rgba(255, 104, 69, 0.45) 65%, transparent 100%)',
           }}
         />
 
@@ -58,7 +58,7 @@ export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {
                   textAlign: 'left',
                   padding: '1.25rem 1.4rem',
                   borderRadius: 'var(--radius-md)',
-                  borderColor: isSelected ? 'rgba(163, 28, 27, 0.62)' : undefined,
+                  borderColor: isSelected ? 'rgba(255, 104, 69, 0.58)' : undefined,
                 }}
               >
                 {/* Node Indicator */}
@@ -71,11 +71,11 @@ export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {
                     width: isSelected ? '11px' : '9px',
                     height: isSelected ? '11px' : '9px',
                     borderRadius: '999px',
-                    background: isSelected ? '#A31C1B' : '#9EC0AE',
+                    background: isSelected ? '#FF6845' : '#17645F',
                     boxShadow: isSelected
-                      ? '0 0 18px rgba(163, 28, 27, 0.92), 0 0 6px #ffffff'
-                      : '0 0 10px rgba(158, 192, 174, 0.45)',
-                    border: '2px solid #06110C',
+                      ? '0 0 16px rgba(255, 104, 69, 0.85), 0 0 4px #ffffff'
+                      : '0 0 8px rgba(23, 100, 95, 0.35)',
+                    border: '2px solid #F3EEE8',
                     transition: 'all 0.3s ease',
                   }}
                 />
@@ -265,7 +265,7 @@ export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {
                   gap: '0.5rem',
                   marginTop: '1.65rem',
                   paddingTop: '1.15rem',
-                  borderTop: '1px solid rgba(255,255,255,0.08)',
+                  borderTop: '1px solid var(--border-subtle)',
                 }}
               >
                 {selected.technologies.map((tech) => (
@@ -275,8 +275,8 @@ export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {
                       fontSize: '0.74rem',
                       padding: '0.32rem 0.78rem',
                       borderRadius: 'var(--radius-pill)',
-                      background: 'rgba(255,255,255,0.055)',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--chip-bg)',
+                      border: '1px solid var(--chip-border)',
                       color: 'var(--metallic-silver)',
                     }}
                   >

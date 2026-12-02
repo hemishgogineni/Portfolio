@@ -1,4 +1,4 @@
-const SEEN_KEY = 'hg_portfolio_agentic_reel_v7';
+const SEEN_KEY = 'hg_portfolio_agentic_reel_v8';
 
 export type TourStatus = 'touring' | 'finishing' | 'completed';
 
