@@ -15,8 +15,8 @@ export function ProjectMotif({ motif }: ProjectMotifProps) {
         borderRadius: 'var(--radius-sm)',
         overflow: 'hidden',
         background:
-          'linear-gradient(145deg, rgba(0,2,204,0.22) 0%, rgba(1,0,12,0.96) 100%)',
-        border: '1px solid rgba(59,82,255,0.28)',
+          'linear-gradient(145deg, rgba(23,23,23,0.92) 0%, rgba(6,17,12,0.96) 100%)',
+        border: '1px solid rgba(158,192,174,0.22)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -29,9 +29,9 @@ export function ProjectMotif({ motif }: ProjectMotifProps) {
       >
         <defs>
           <linearGradient id={`silver-${motif}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#3b52ff" stopOpacity="0.85" />
-            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#bf032f" stopOpacity="0.82" />
+            <stop offset="0%" stopColor="#9ec0ae" stopOpacity="0.85" />
+            <stop offset="50%" stopColor="#f5f4f0" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#a31c1b" stopOpacity="0.88" />
           </linearGradient>
         </defs>
 

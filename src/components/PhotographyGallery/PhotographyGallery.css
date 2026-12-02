@@ -68,7 +68,7 @@
   background: linear-gradient(
     180deg,
     transparent 42%,
-    rgba(1, 0, 12, 0.88) 100%
+    rgba(6, 17, 12, 0.9) 100%
   );
   opacity: 0.94;
   transition: opacity 0.35s ease;
@@ -98,8 +98,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(17, 18, 20, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(23, 23, 23, 0.8);
+  border: 1px solid rgba(158, 192, 174, 0.22);
   color: var(--text-primary);
   flex-shrink: 0;
   transition: transform 0.35s ease, background 0.3s ease;
@@ -107,5 +107,5 @@
 
 .photo-tile:hover .photo-tile__expand {
   transform: scale(1.08);
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(163, 28, 27, 0.85);
 }

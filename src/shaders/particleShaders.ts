@@ -49,15 +49,15 @@ export const particleNameFragmentShader = /* glsl */ `
     float halo = smoothstep(0.5, 0.1, dist);
     float core = smoothstep(0.2, 0.0, dist);
 
-    vec3 cobalt = vec3(0.0, 0.008, 0.8);
-    vec3 brightCobalt = vec3(0.23, 0.32, 1.0);
-    vec3 crimson = vec3(0.749, 0.012, 0.184);
-    vec3 pureWhite = vec3(0.96, 0.97, 1.0);
+    vec3 forestSage = vec3(0.24, 0.48, 0.36);
+    vec3 mutedPine = vec3(0.62, 0.75, 0.68);
+    vec3 crimson = vec3(0.639, 0.11, 0.106);
+    vec3 pureWhite = vec3(0.96, 0.96, 0.94);
 
-    vec3 triad = mix(brightCobalt, crimson, smoothstep(0.25, 0.78, vSeed));
-    vec3 baseColor = mix(triad, pureWhite, 0.35 + smoothstep(0.65, 0.98, vSeed) * 0.45);
-    vec3 color = mix(baseColor, mix(pureWhite, crimson, 0.25), clamp(core * 0.72 + vEnergy * 0.95, 0.0, 1.0));
-    color = mix(cobalt, color, 0.78);
+    vec3 triad = mix(mutedPine, crimson, smoothstep(0.32, 0.84, vSeed));
+    vec3 baseColor = mix(triad, pureWhite, 0.38 + smoothstep(0.62, 0.98, vSeed) * 0.46);
+    vec3 color = mix(baseColor, mix(pureWhite, crimson, 0.28), clamp(core * 0.72 + vEnergy * 0.95, 0.0, 1.0));
+    color = mix(forestSage, color, 0.84);
 
     float alpha = clamp((halo * 0.38 + core * 0.88) * vAlpha, 0.0, 1.0);
     if (alpha < 0.005) discard;
@@ -104,11 +104,11 @@ export const ambientDustFragmentShader = /* glsl */ `
     if (dist > 0.5) discard;
 
     float glow = smoothstep(0.5, 0.0, dist);
-    vec3 cobalt = vec3(0.18, 0.26, 1.0);
-    vec3 crimson = vec3(0.75, 0.012, 0.184);
-    vec3 white = vec3(0.92, 0.94, 1.0);
-    vec3 accent = mix(cobalt, crimson, smoothstep(0.32, 0.85, vDustSeed));
-    vec3 color = mix(accent, white, smoothstep(0.55, 0.98, vDustSeed) * 0.65);
+    vec3 sage = vec3(0.42, 0.65, 0.54);
+    vec3 crimson = vec3(0.639, 0.11, 0.106);
+    vec3 white = vec3(0.96, 0.96, 0.94);
+    vec3 accent = mix(sage, crimson, smoothstep(0.36, 0.86, vDustSeed));
+    vec3 color = mix(accent, white, smoothstep(0.52, 0.98, vDustSeed) * 0.68);
     gl_FragColor = vec4(color, glow * vAlpha);
   }
 `;

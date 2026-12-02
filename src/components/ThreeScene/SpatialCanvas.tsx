@@ -40,7 +40,7 @@ function SpatialFallbackBackdrop() {
         inset: 0,
         zIndex: 'var(--z-webgl)',
         background:
-          'radial-gradient(circle at 30% 24%, rgba(0, 2, 204, 0.22) 0%, rgba(191, 3, 47, 0.09) 42%, #01000C 78%)',
+          'radial-gradient(circle at 65% 28%, rgba(163, 28, 27, 0.2) 0%, rgba(23, 23, 23, 0.52) 40%, #06110C 78%)',
         pointerEvents: 'none',
       }}
     />
@@ -81,36 +81,36 @@ export function SpatialCanvas() {
             stencil: false,
           }}
         >
-          <color attach="background" args={['#01000C']} />
-          <fog attach="fog" args={['#01000C', 10, 38]} />
+          <color attach="background" args={['#06110C']} />
+          <fog attach="fog" args={['#06110C', 10, 38]} />
 
-          {/* Obsidian, Electric Cobalt Blue & Crimson Directional Lighting */}
-          <ambientLight intensity={0.32} color="#3B52FF" />
-          <directionalLight position={[6, 8, 6]} intensity={1.95} color="#EEF0FF" />
-          <directionalLight position={[-6, -4, -3]} intensity={1.15} color="#BF032F" />
+          {/* Charcoal, Forest Green & Crimson Studio Lighting */}
+          <ambientLight intensity={0.36} color="#4A8B6E" />
+          <directionalLight position={[6, 8, 6]} intensity={2.0} color="#F5F4F0" />
+          <directionalLight position={[-6, -4, -3]} intensity={1.35} color="#A31C1B" />
 
           {/* Procedural Metallic Studio Reflections (Zero External Assets) */}
           <Environment resolution={128} frames={1}>
             <Lightformer
               form="rect"
               intensity={2.8}
-              color="#FFFFFF"
+              color="#F5F4F0"
               scale={[10, 1.5, 1]}
               position={[0, 6, -4]}
               rotation={[Math.PI / 3, 0, 0]}
             />
             <Lightformer
               form="rect"
-              intensity={2.4}
-              color="#0002CC"
+              intensity={2.2}
+              color="#3C7A5D"
               scale={[9, 5, 1]}
               position={[-6, 0, 2]}
               rotation={[0, Math.PI / 2, 0]}
             />
             <Lightformer
               form="ring"
-              intensity={1.9}
-              color="#BF032F"
+              intensity={2.2}
+              color="#A31C1B"
               scale={5}
               position={[5, -3, -2]}
               rotation={[0, -Math.PI / 3, 0]}

@@ -43,11 +43,11 @@ html.agentic-tour-active [data-build-node][data-build-state='built'] {
   top: 0;
   left: 0;
   pointer-events: none;
-  border: 1px solid rgba(59, 82, 255, 0.9);
-  background: rgba(0, 2, 204, 0.08);
+  border: 1px solid rgba(158, 192, 174, 0.85);
+  background: rgba(158, 192, 174, 0.06);
   box-shadow:
-    0 0 0 1px rgba(1, 0, 12, 0.55),
-    0 0 26px rgba(0, 2, 204, 0.32);
+    0 0 0 1px rgba(6, 17, 12, 0.6),
+    0 0 24px rgba(163, 28, 27, 0.24);
   opacity: 0;
   transition:
     opacity 0.18s ease,
@@ -61,8 +61,8 @@ html.agentic-tour-active [data-build-node][data-build-state='built'] {
   position: absolute;
   width: 6px;
   height: 6px;
-  background: #ffffff;
-  border: 1px solid #bf032f;
+  background: #f5f4f0;
+  border: 1px solid #a31c1b;
 }
 
 .agentic-wireframe-handle--tl {
@@ -91,7 +91,7 @@ html.agentic-tour-active [data-build-node][data-build-state='built'] {
   left: -1px;
   padding: 1px 6px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #0002cc 0%, #bf032f 100%);
+  background: linear-gradient(90deg, #a31c1b 0%, #171717 100%);
   color: #ffffff;
   font-family: var(--font-editorial);
   font-size: 9px;

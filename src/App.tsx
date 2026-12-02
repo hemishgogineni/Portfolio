@@ -3,6 +3,7 @@ import { useDeviceCapabilities } from './hooks/useDeviceCapabilities';
 import { useLenisScroll } from './hooks/useLenisScroll';
 import { SpatialCanvas } from './components/ThreeScene/SpatialCanvas';
 import { LiquidGlassNavigation } from './components/Navigation/LiquidGlassNavigation';
+import { ScrollChapterRail } from './components/ScrollChapterRail/ScrollChapterRail';
 import { CustomCursor } from './components/CustomCursor/CustomCursor';
 import { MultiCursorAgenticBuild } from './components/ParticleIntro/MultiCursorAgenticBuild';
 import { Footer } from './components/Footer/Footer';
@@ -42,6 +43,9 @@ export function App() {
 
       {/* Floating Apple-Inspired Liquid Glass Navigation */}
       <LiquidGlassNavigation />
+
+      {/* Editorial Left-Edge Scroll Chapter Stepper */}
+      <ScrollChapterRail />
 
       {/* Desktop Magnetic Custom Cursor */}
       <CustomCursor />

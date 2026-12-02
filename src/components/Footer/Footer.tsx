@@ -6,13 +6,7 @@ import { LiquidGlassIconButton } from '../LiquidGlass';
 
 export function Footer() {
   return (
-    <footer
-      style={{
-        position: 'relative',
-        zIndex: 'var(--z-content)',
-        paddingBottom: 'clamp(2.5rem, 6vh, 4rem)',
-      }}
-    >
+    <footer className="site-footer">
       <div className="section-container">
         <div className="silver-divider" />
 

@@ -173,7 +173,7 @@ export function PhotographyGallery() {
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
                 overflow: 'hidden',
-                background: '#01000C',
+                background: '#06110C',
                 border: '1px solid rgba(255,255,255,0.1)',
                 display: 'flex',
                 alignItems: 'center',

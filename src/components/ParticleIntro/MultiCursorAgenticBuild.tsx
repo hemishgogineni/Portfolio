@@ -26,19 +26,19 @@ interface SwarmCursor {
 
 const SWARM_CURSORS: SwarmCursor[] = [
   { color: '#FFFFFF' },
-  { color: '#3B52FF' },
-  { color: '#BF032F' },
-  { color: '#6E82FF', isBeam: true },
-  { color: '#E62952' },
-  { color: '#0002CC' },
-  { color: '#D6DBFF' },
-  { color: '#FF4D73', isBeam: true },
-  { color: '#4B61FF' },
-  { color: '#BF032F' },
-  { color: '#8C9BFF' },
-  { color: '#F5F5F7' },
-  { color: '#3B52FF', isBeam: true },
-  { color: '#E62952' },
+  { color: '#A31C1B' },
+  { color: '#9EC0AE' },
+  { color: '#CF2A28', isBeam: true },
+  { color: '#78B097' },
+  { color: '#F5F4F0' },
+  { color: '#A31C1B' },
+  { color: '#B2BCB6', isBeam: true },
+  { color: '#9EC0AE' },
+  { color: '#CF2A28' },
+  { color: '#589477' },
+  { color: '#F5F4F0' },
+  { color: '#A31C1B', isBeam: true },
+  { color: '#9EC0AE' },
 ];
 
 const POOL_BOXES = [0, 1, 2, 3];
@@ -56,7 +56,7 @@ function CursorArrowSvg({ color }: { color: string }) {
       <path
         d="M2.2 1.8L15.6 10.1L9.1 11.4L6.1 17.5L2.2 1.8Z"
         fill={color}
-        stroke="#01000C"
+        stroke="#06110C"
         strokeWidth="1.35"
         strokeLinejoin="round"
       />
@@ -556,7 +556,7 @@ export function MultiCursorAgenticBuild() {
             >
               {/* Colored Swarm Dots */}
               <span style={{ display: 'inline-flex', alignItems: 'center' }} aria-hidden="true">
-                {['#0002CC', '#3B52FF', '#FFFFFF', '#E62952', '#BF032F'].map((dotColor, i) => (
+                {['#171717', '#9EC0AE', '#F5F4F0', '#CF2A28', '#A31C1B'].map((dotColor, i) => (
                   <span
                     key={i}
                     style={{
@@ -564,7 +564,7 @@ export function MultiCursorAgenticBuild() {
                       height: '7px',
                       borderRadius: '999px',
                       background: dotColor,
-                      border: '1px solid #01000C',
+                      border: '1px solid #06110C',
                       marginLeft: i === 0 ? 0 : '-2px',
                     }}
                   />
@@ -603,7 +603,7 @@ export function MultiCursorAgenticBuild() {
                     display: 'block',
                     width: '100%',
                     height: '100%',
-                    background: 'linear-gradient(90deg, #0002CC 0%, #3B52FF 48%, #BF032F 100%)',
+                    background: 'linear-gradient(90deg, #9EC0AE 0%, #A31C1B 60%, #CF2A28 100%)',
                     transformOrigin: 'left center',
                     transform: `scaleX(${status === 'completed' ? 1 : progressFraction})`,
                     transition: 'transform 0.15s ease',
@@ -634,8 +634,8 @@ export function MultiCursorAgenticBuild() {
                     style={{
                       padding: '0.26rem 0.72rem',
                       borderRadius: 'var(--radius-pill)',
-                      background: 'rgba(191, 3, 47, 0.28)',
-                      border: '1px solid rgba(191, 3, 47, 0.62)',
+                      background: 'rgba(163, 28, 27, 0.34)',
+                      border: '1px solid rgba(163, 28, 27, 0.72)',
                       fontFamily: 'var(--font-editorial)',
                       fontSize: '0.64rem',
                       fontWeight: 600,

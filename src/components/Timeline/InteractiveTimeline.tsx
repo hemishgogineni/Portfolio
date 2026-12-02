@@ -58,7 +58,7 @@ export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {
                   textAlign: 'left',
                   padding: '1.25rem 1.4rem',
                   borderRadius: 'var(--radius-md)',
-                  borderColor: isSelected ? 'rgba(59, 82, 255, 0.55)' : undefined,
+                  borderColor: isSelected ? 'rgba(163, 28, 27, 0.62)' : undefined,
                 }}
               >
                 {/* Node Indicator */}
@@ -71,11 +71,11 @@ export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {
                     width: isSelected ? '11px' : '9px',
                     height: isSelected ? '11px' : '9px',
                     borderRadius: '999px',
-                    background: isSelected ? '#BF032F' : '#3B52FF',
+                    background: isSelected ? '#A31C1B' : '#9EC0AE',
                     boxShadow: isSelected
-                      ? '0 0 18px rgba(191, 3, 47, 0.9), 0 0 6px #ffffff'
-                      : '0 0 10px rgba(0, 2, 204, 0.65)',
-                    border: '2px solid #01000C',
+                      ? '0 0 18px rgba(163, 28, 27, 0.92), 0 0 6px #ffffff'
+                      : '0 0 10px rgba(158, 192, 174, 0.45)',
+                    border: '2px solid #06110C',
                     transition: 'all 0.3s ease',
                   }}
                 />

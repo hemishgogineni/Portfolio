@@ -50,7 +50,7 @@ export function AboutSection() {
                 marginTop: '1.65rem',
                 padding: '0.65rem 1rem',
                 borderRadius: 'var(--radius-pill)',
-                background: 'rgba(17, 18, 20, 0.7)',
+                background: 'rgba(23, 23, 23, 0.82)',
                 border: '1px solid var(--border)',
               }}
             >
@@ -64,7 +64,7 @@ export function AboutSection() {
                   color: 'var(--text-primary)',
                 }}
               >
-                <GraduationCap size={15} color="#C7C9CE" />
+                <GraduationCap size={15} color="#A31C1B" />
                 {PROFILE.education.degree} · {PROFILE.education.institution}
               </span>
               <span
@@ -214,7 +214,7 @@ export function AboutSection() {
                       position: 'absolute',
                       inset: 0,
                       background:
-                        'linear-gradient(180deg, transparent 52%, rgba(1, 0, 12, 0.88) 100%)',
+                        'linear-gradient(180deg, transparent 52%, rgba(6, 17, 12, 0.9) 100%)',
                     }}
                   />
                   <div

@@ -1,38 +1,38 @@
 :root {
-  /* Obsidian Black, Electric Cobalt Blue & Vibrant Crimson Red Palette */
-  --bg-primary: #01000c;
-  --bg-secondary: #040316;
-  --surface: #07061d;
-  --surface-elevated: #0c0b29;
-  --text-primary: #f5f5f7;
-  --text-secondary: #a8abd4;
-  --text-muted: #6c709c;
-  --metallic-silver: #c9cdff;
+  /* Charcoal Black (#171717), Forest Green (#06110C) & Crimson Red (#A31C1B) Palette */
+  --bg-primary: #06110c;
+  --bg-secondary: #0b1812;
+  --surface: #171717;
+  --surface-elevated: #1e211f;
+  --text-primary: #f5f4f0;
+  --text-secondary: #b2bcb6;
+  --text-muted: #707d76;
+  --metallic-silver: #9ec0ae;
   --highlight: #ffffff;
-  --cobalt: #0002cc;
-  --cobalt-bright: #3b52ff;
-  --cobalt-glow: rgba(0, 2, 204, 0.42);
-  --crimson: #bf032f;
-  --crimson-bright: #e62952;
-  --crimson-glow: rgba(191, 3, 47, 0.36);
-  --border: rgba(59, 82, 255, 0.22);
+  --charcoal: #171717;
+  --forest: #06110c;
+  --crimson: #a31c1b;
+  --crimson-bright: #cf2a28;
+  --crimson-glow: rgba(163, 28, 27, 0.42);
+  --forest-glow: rgba(24, 66, 46, 0.36);
+  --border: rgba(158, 192, 174, 0.16);
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(59, 82, 255, 0.46);
+  --border-strong: rgba(163, 28, 27, 0.56);
 
-  /* Obsidian-Cobalt-Crimson Typography & Hairline Gradients */
+  /* Editorial Chalk-Sage Typography & Charcoal-Forest-Crimson Hairlines */
   --silver-gradient-text: linear-gradient(
     180deg,
     #ffffff 0%,
-    #f5f5f7 48%,
-    #c9cdff 85%,
-    #8290ff 100%
+    #f5f4f0 50%,
+    #b2bcb6 88%,
+    #8fa699 100%
   );
   --silver-hairline: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 2, 204, 0.45) 18%,
-    rgba(59, 82, 255, 0.55) 50%,
-    rgba(191, 3, 47, 0.55) 82%,
+    rgba(163, 28, 27, 0.72) 18%,
+    rgba(158, 192, 174, 0.42) 52%,
+    rgba(23, 23, 23, 0.85) 84%,
     transparent 100%
   );
 

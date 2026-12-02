@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Line } from '@react-three/drei';
 import * as THREE from 'three';
+import { scrollState } from '../../animations/scrollStore';
 
 interface SpatialMonumentsProps {
   prefersReducedMotion: boolean;
@@ -19,7 +20,7 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
   const obsidianMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#07061D',
+        color: '#171717',
         metalness: 0.9,
         roughness: 0.24,
       }),
@@ -29,7 +30,7 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
   const chromeMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#C9CDFF',
+        color: '#B8C9C0',
         metalness: 0.96,
         roughness: 0.14,
       }),
@@ -39,8 +40,8 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
   const glassMetalMaterial = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: '#11145A',
-        metalness: 0.25,
+        color: '#0D261B',
+        metalness: 0.22,
         roughness: 0.12,
         transmission: 0.45,
         transparent: true,
@@ -74,31 +75,36 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
     if (prefersReducedMotion) return;
     const t = state.clock.elapsedTime;
     const dt = Math.min(rawDelta, 0.05);
+    const scrollPhase = scrollState.progress * Math.PI * 2;
 
     if (aboutGroupRef.current) {
-      aboutGroupRef.current.rotation.y = Math.sin(t * 0.2) * 0.18;
-      aboutGroupRef.current.rotation.x = Math.cos(t * 0.15) * 0.08;
+      aboutGroupRef.current.rotation.y = Math.sin(t * 0.2) * 0.18 + scrollPhase * 0.85;
+      aboutGroupRef.current.rotation.x = Math.cos(t * 0.15) * 0.08 + scrollPhase * 0.25;
     }
 
     if (projectsGroupRef.current) {
-      projectsGroupRef.current.rotation.z = Math.sin(t * 0.14) * 0.06;
+      projectsGroupRef.current.rotation.z = Math.sin(t * 0.14) * 0.06 + (scrollState.progress - 0.28) * 0.45;
+      projectsGroupRef.current.rotation.y = (scrollState.progress - 0.28) * 0.7;
     }
 
     if (experienceGroupRef.current) {
-      experienceGroupRef.current.rotation.y = Math.sin(t * 0.12) * 0.09;
+      experienceGroupRef.current.rotation.y = Math.sin(t * 0.12) * 0.09 + scrollPhase * 0.4;
     }
 
     if (researchGroupRef.current) {
       researchGroupRef.current.rotation.y += dt * 0.14;
-      researchGroupRef.current.rotation.x = Math.sin(t * 0.22) * 0.1;
+      researchGroupRef.current.rotation.z = scrollPhase * 0.5;
+      researchGroupRef.current.rotation.x = Math.sin(t * 0.22) * 0.1 + (scrollState.progress - 0.55) * 0.5;
     }
 
     if (photographyGroupRef.current) {
       photographyGroupRef.current.rotation.z += dt * 0.05;
+      photographyGroupRef.current.rotation.y = Math.sin(scrollPhase * 0.65) * 0.35;
     }
 
     if (contactCoreRef.current) {
       contactCoreRef.current.rotation.y += dt * 0.22;
+      contactCoreRef.current.rotation.z = scrollPhase * 0.45;
       contactCoreRef.current.rotation.x = Math.sin(t * 0.35) * 0.16;
     }
   });
@@ -169,7 +175,7 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
           <Line
             key={idx}
             points={[a, b]}
-            color={idx % 2 === 0 ? '#3B52FF' : '#BF032F'}
+            color={idx % 2 === 0 ? '#9EC0AE' : '#A31C1B'}
             transparent
             opacity={0.45}
             lineWidth={1}
@@ -204,10 +210,10 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
         ))}
       </group>
 
-      {/* CONTACT WAYPOINT: Serene dual-tone obsidian cobalt & crimson focal core */}
+      {/* CONTACT WAYPOINT: Dual-tone Forest Emerald & Crimson Red focal core */}
       <group ref={contactCoreRef} position={[0, -23.5, -59.2]}>
-        <pointLight color="#BF032F" intensity={3.8} distance={15} decay={2} position={[1.4, 0.9, 2.4]} />
-        <pointLight color="#0002CC" intensity={4.2} distance={16} decay={2} position={[-1.4, -0.6, 2.2]} />
+        <pointLight color="#A31C1B" intensity={4.0} distance={16} decay={2} position={[1.4, 0.9, 2.4]} />
+        <pointLight color="#3C7A5D" intensity={3.4} distance={15} decay={2} position={[-1.4, -0.6, 2.2]} />
         <mesh material={chromeMaterial}>
           <torusKnotGeometry args={[1.05, 0.24, isLowTier ? 64 : 128, isLowTier ? 16 : 28]} />
         </mesh>
