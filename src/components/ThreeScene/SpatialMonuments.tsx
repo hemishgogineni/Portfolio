@@ -20,9 +20,11 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
   const obsidianMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#17645F',
-        metalness: 0.45,
-        roughness: 0.35,
+        color: '#E6DDD2',
+        metalness: 0.15,
+        roughness: 0.65,
+        transparent: true,
+        opacity: 0.34,
       }),
     []
   );
@@ -30,9 +32,11 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
   const chromeMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#FF6845',
-        metalness: 0.55,
-        roughness: 0.25,
+        color: '#C7DCD6',
+        metalness: 0.25,
+        roughness: 0.42,
+        transparent: true,
+        opacity: 0.32,
       }),
     []
   );
@@ -40,13 +44,12 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
   const glassMetalMaterial = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: '#D5E4E0',
-        metalness: 0.1,
-        roughness: 0.18,
-        transmission: 0.35,
+        color: '#F5C4B6',
+        metalness: 0.08,
+        roughness: 0.35,
         transparent: true,
-        opacity: 0.52,
-        reflectivity: 0.85,
+        opacity: 0.24,
+        reflectivity: 0.55,
       }),
     []
   );
@@ -177,9 +180,9 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
           <Line
             key={idx}
             points={[a, b]}
-            color={idx % 2 === 0 ? '#17645F' : '#FF6845'}
+            color={idx % 2 === 0 ? '#98BDB4' : '#F4A995'}
             transparent
-            opacity={0.4}
+            opacity={0.22}
             lineWidth={1}
           />
         ))}
@@ -212,10 +215,10 @@ export function SpatialMonuments({ prefersReducedMotion, isLowTier }: SpatialMon
         ))}
       </group>
 
-      {/* CONTACT WAYPOINT: Warm Ivory, Deep Teal & Coral focal core */}
+      {/* CONTACT WAYPOINT: Soft Warm Ivory & Coral Ambient Focal Halo */}
       <group ref={contactCoreRef} position={[0, -23.5, -59.2]}>
-        <pointLight color="#FF6845" intensity={3.2} distance={16} decay={2} position={[1.4, 0.9, 2.4]} />
-        <pointLight color="#17645F" intensity={3.0} distance={15} decay={2} position={[-1.4, -0.6, 2.2]} />
+        <pointLight color="#FF9E87" intensity={1.6} distance={14} decay={2} position={[1.4, 0.9, 2.4]} />
+        <pointLight color="#B7CEC7" intensity={1.5} distance={14} decay={2} position={[-1.4, -0.6, 2.2]} />
         <mesh material={chromeMaterial}>
           <torusKnotGeometry args={[1.05, 0.24, isLowTier ? 64 : 128, isLowTier ? 16 : 28]} />
         </mesh>

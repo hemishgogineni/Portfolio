@@ -4,7 +4,6 @@ import { PROFILE } from '../../data/profile';
 import { scrollToTarget } from '../../animations/scrollStore';
 import { LiquidGlassButton } from '../../components/LiquidGlass';
 import { SocialLinksBar } from '../../components/SocialLinksBar';
-import { HeroIntroOverlay } from '../../components/ParticleIntro/HeroIntroOverlay';
 import './HeroSection.css';
 
 const HERO_FOCUS_TRACKS = [
@@ -38,16 +37,14 @@ export function HeroSection() {
       aria-label="Hero introduction"
       className="hero-section"
     >
-      <HeroIntroOverlay />
-
       <div className="section-container" style={{ position: 'relative', zIndex: 4 }}>
-        <p className="hero-micro-nav" data-build-node="text">
+        <p className="hero-micro-nav">
           AI &amp; ML &nbsp;·&nbsp; SOFTWARE SYSTEMS &nbsp;·&nbsp; SPATIAL COMPUTING &nbsp;·&nbsp; DESIGN
         </p>
 
         <div className="hero-editorial-stage">
           {/* Towering Backdrop Typography Behind Subject Cutout */}
-          <h1 className="hero-backdrop-display" data-build-node="text" aria-label={PROFILE.name}>
+          <h1 className="hero-backdrop-display" aria-label={PROFILE.name}>
             {PROFILE.firstName} {PROFILE.lastName}
           </h1>
 
@@ -56,17 +53,17 @@ export function HeroSection() {
             {/* Left Intro & Primary Coral CTA */}
             <div className="hero-triptych-left">
               <span className="hero-left-rule" aria-hidden="true" />
-              <p className="hero-role-sub" data-build-node="text">
+              <p className="hero-role-sub">
                 {PROFILE.subtitle}
               </p>
-              <p className="hero-tagline" data-build-node="text">
+              <p className="hero-tagline">
                 “{PROFILE.tagline}”
               </p>
-              <p className="hero-description" data-build-node="text">
+              <p className="hero-description">
                 {PROFILE.heroDescription}
               </p>
 
-              <div className="hero-actions-row" data-build-node="box">
+              <div className="hero-actions-row">
                 <LiquidGlassButton
                   variant="primary"
                   size="md"
@@ -89,7 +86,7 @@ export function HeroSection() {
             </div>
 
             {/* Center Cutout Subject Layered in Front of Display Text */}
-            <div className="hero-cutout-stage" data-build-node="box">
+            <div className="hero-cutout-stage">
               <img
                 src={hemishCutoutImg}
                 alt="Hemish Gogineni portrait"
@@ -99,7 +96,7 @@ export function HeroSection() {
             </div>
 
             {/* Right Icon-Led Focus Domains */}
-            <div className="hero-triptych-right" data-build-node="card">
+            <div className="hero-triptych-right">
               <div className="hero-domains-list">
                 {HERO_FOCUS_TRACKS.map(({ id, title, detail, target, Icon }) => (
                   <button

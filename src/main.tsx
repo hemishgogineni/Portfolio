@@ -6,7 +6,6 @@ import '@fontsource-variable/space-grotesk';
 import './styles/tokens.css';
 import './styles/global.css';
 import './styles/glass.css';
-import './styles/agentic-build.css';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(

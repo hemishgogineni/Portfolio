@@ -4,7 +4,6 @@ import { useLenisScroll } from './hooks/useLenisScroll';
 import { SpatialCanvas } from './components/ThreeScene/SpatialCanvas';
 import { LiquidGlassNavigation } from './components/Navigation/LiquidGlassNavigation';
 import { CustomCursor } from './components/CustomCursor/CustomCursor';
-import { MultiCursorAgenticBuild } from './components/ParticleIntro/MultiCursorAgenticBuild';
 import { Footer } from './components/Footer/Footer';
 import { HeroSection } from './sections/Hero/HeroSection';
 import { AboutSection } from './sections/About/AboutSection';
@@ -36,9 +35,6 @@ export function App() {
       {/* Subtle Atmospheric Vignette & Film Grain */}
       <div className="spatial-vignette" aria-hidden="true" />
       <div className="atmospheric-grain" aria-hidden="true" />
-
-      {/* Continuous Scroll-Synchronized Multi-Cursor Agentic Build Choreography */}
-      <MultiCursorAgenticBuild />
 
       {/* Floating Apple-Inspired Liquid Glass Navigation */}
       <LiquidGlassNavigation />

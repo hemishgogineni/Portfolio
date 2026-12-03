@@ -2,7 +2,6 @@ import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { scrollState } from '../../animations/scrollStore';
-import { introState } from '../ParticleIntro/introStore';
 
 interface ScrollCameraRigProps {
   prefersReducedMotion: boolean;
@@ -51,12 +50,6 @@ export function ScrollCameraRig({ prefersReducedMotion }: ScrollCameraRigProps) 
 
     camCurve.getPointAt(p, tempCam);
     targetCurve.getPointAt(p, tempTarget);
-
-    // Subtle Frame 7 camera reveal offset on Hero
-    if (p < 0.08 && introState.settled) {
-      tempCam.z -= 0.45 * (1 - p / 0.08);
-      tempTarget.y += 0.25 * (1 - p / 0.08);
-    }
 
     // Subtle pointer parallax
     if (!prefersReducedMotion) {

@@ -80,18 +80,18 @@ export function SpatialCanvas() {
           }}
         >
           <color attach="background" args={['#F3EEE8']} />
-          <fog attach="fog" args={['#F3EEE8', 11, 36]} />
+          <fog attach="fog" args={['#F3EEE8', 6, 22]} />
 
-          {/* Warm Ivory, Deep Teal Green & Coral Orange Studio Lighting */}
-          <ambientLight intensity={0.88} color="#F3EEE8" />
-          <directionalLight position={[6, 8, 6]} intensity={1.7} color="#FFFFFF" />
-          <directionalLight position={[-6, -4, -3]} intensity={0.85} color="#FF6845" />
+          {/* Bright Warm Ivory Atmospheric Studio Lighting */}
+          <ambientLight intensity={1.08} color="#FFFFFF" />
+          <directionalLight position={[6, 8, 6]} intensity={1.45} color="#FFFFFF" />
+          <directionalLight position={[-6, -4, -3]} intensity={0.45} color="#FF9E87" />
 
           {/* Procedural Light Studio Reflections */}
           <Environment resolution={96} frames={1}>
             <Lightformer
               form="rect"
-              intensity={2.4}
+              intensity={2.2}
               color="#FFFFFF"
               scale={[10, 2, 1]}
               position={[0, 6, -4]}
@@ -99,16 +99,16 @@ export function SpatialCanvas() {
             />
             <Lightformer
               form="rect"
-              intensity={1.9}
-              color="#17645F"
+              intensity={1.1}
+              color="#C8DCD6"
               scale={[9, 5, 1]}
               position={[-6, 0, 2]}
               rotation={[0, Math.PI / 2, 0]}
             />
             <Lightformer
               form="ring"
-              intensity={1.7}
-              color="#FF6845"
+              intensity={0.95}
+              color="#FF9E87"
               scale={5}
               position={[5, -3, -2]}
               rotation={[0, -Math.PI / 3, 0]}

@@ -85,7 +85,7 @@ img {
   transform: translate3d(0, 0, 0);
 }
 
-/* Subtle Vignette for Editorial Ivory Depth */
+/* Soft Ivory Veil Separating 3D Depth from Crisp Foreground Typography */
 .spatial-vignette {
   position: fixed;
   inset: 0;
@@ -93,9 +93,9 @@ img {
   z-index: var(--z-grain);
   background: radial-gradient(
     circle at 50% 42%,
-    transparent 45%,
-    rgba(23, 100, 95, 0.05) 82%,
-    rgba(23, 100, 95, 0.11) 100%
+    rgba(243, 238, 232, 0.28) 28%,
+    rgba(243, 238, 232, 0.42) 78%,
+    rgba(243, 238, 232, 0.56) 100%
   );
 }
 
