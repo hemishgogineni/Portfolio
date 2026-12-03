@@ -61,7 +61,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     datasetOrAlgorithm: 'Decision Tree Adaptive Signal Controller',
     visualMotif: 'traffic-grid',
-    repositoryUrl: '',
+    repositoryUrl: 'https://github.com/hemishgogineni/smarter_cities_smoother_traffic',
     demoUrl: '',
   },
   {
